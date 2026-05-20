@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo B: Personas Sordas</title>
+    <style>
+        :root { --bg-color: #0f172a; --card-bg: #1e293b; --accent: #38bdf8; --text: #f8fafc; }
+        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text); padding: 30px; line-height: 1.6; }
+        .container { max-width: 800px; margin: auto; }
+        h1, h3 { color: var(--accent); }
+        .btn-audio, .btn-volver { background: var(--accent); color: black; border: none; padding: 10px 20px; font-weight: bold; border-radius: 5px; cursor: pointer; margin-right: 10px; text-decoration: none; display: inline-block;}
+        .btn-volver { background: #475569; color: white; }
+        .pregunta { background: var(--card-bg); padding: 20px; margin-bottom: 20px; border-radius: 8px; border-left: 4px solid var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="btn-volver">⬅ Volver al Menú</a>
+        <button class="btn-audio" onclick="leerContenido()">🔊 Escuchar Contenido</button>
+        
+        <h1>Grupo B: Personas Sordas</h1>
+        
+        <div id="contenido-lectura">
+            <div class="pregunta">
+                <h3>¿Qué barreras enfrentan al acceder a contenido multimedia?</h3>
+                <p>La falta de subtítulos, la ausencia de transcripciones de audios, videos explicativos sin traducción a lengua de señas y alertas sonoras que no tienen un equivalente visual.</p>
+            </div>
+            
+            <div class="pregunta">
+                <h3>Importancia de subtítulos, transcripciones y lengua de señas</h3>
+                <p>Los subtítulos permiten seguir diálogos en tiempo real; las transcripciones ayudan a escanear el texto rápidamente y la lengua de señas es vital, ya que para muchas personas sordas es su lengua materna antes que el texto escrito.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>Buenas prácticas en contenido audiovisual</h3>
+                <p>Incluir subtítulos sincronizados, ofrecer opciones de ajuste de tamaño de letra para los subtítulos, proporcionar avatares o videos en lengua de señas en una esquina del reproductor y evitar audio con ruido de fondo excesivo.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>¿Qué significa WCAG y de qué se encarga?</h3>
+                <p>Significa "Web Content Accessibility Guidelines" (Pautas de Accesibilidad para el Contenido Web). Se encarga de definir estándares globales para hacer que el contenido web sea más accesible para personas con todo tipo de discapacidades.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>Pautas WCAG para contenido auditivo</h3>
+                <p>Exigen que se proporcionen alternativas textuales para todo audio grabado, subtítulos integrados para videos en directo/grabados y descripciones de audio cuando los elementos visuales sean cruciales.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>¿Cómo la IA puede mejorar la operación en páginas web para esta dificultad?</h3>
+                <p>La IA permite la generación automática de subtítulos de alta precisión en tiempo real y ya se están desarrollando modelos capaces de traducir audio de voz a avatares hiperrealistas de Lengua de Señas en vivo.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function leerContenido() {
+            window.speechSynthesis.cancel();
+            const texto = document.getElementById('contenido-lectura').innerText;
+            const utterance = new SpeechSynthesisUtterance(texto);
+            utterance.lang = 'es-ES';
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>

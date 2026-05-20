@@ -1,0 +1,178 @@
+/* ==========================================================================
+   VARIABLES DE COLOR Y CONFIGURACIÓN GENERAL
+   ========================================================================== */
+:root {
+    --bg-main: #0f172a;       /* Fondo general azul oscuro profundo */
+    --bg-card: #1e293b;       /* Fondo de las tarjetas y contenedores */
+    --text-main: #f8fafc;     /* Texto principal claro */
+    --text-muted: #94a3b8;    /* Texto secundario/explicativo */
+    
+    /* Colores temáticos para cada grupo */
+    --color-grupo-a: #a855f7; /* Púrpura para No Videntes */
+    --color-grupo-b: #38bdf8; /* Azul claro para Personas Sordas */
+    --color-grupo-c: #10b981; /* Verde esmeralda para Discapacidad Motriz */
+    
+    /* Variables dinámicas que cambiarán en cada página mediante una clase */
+    --accent-color: #38bdf8; 
+}
+
+/* Identificadores de página para cambiar el color de acento dinámicamente */
+body.page-grupo-a { --accent-color: var(--color-grupo-a); }
+body.page-grupo-b { --accent-color: var(--color-grupo-b); }
+body.page-grupo-c { --accent-color: var(--color-grupo-c); }
+
+/* Reset básico y accesibilidad de fuentes */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==========================================================================
+   ESTRUCTURA Y CONTENEDORES
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+/* Indicador visual de enfoque por teclado extremadamente claro para accesibilidad */
+*:focus-visible {
+    outline: 4px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+/* ==========================================================================
+   BOTONES Y ELEMENTOS DE INTERACCIÓN
+   ========================================================================== */
+.btn-audio {
+    background-color: var(--accent-color);
+    color: #000000;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s, filter 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.btn-audio:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+.btn-volver {
+    background-color: #334155;
+    color: var(--text-main);
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 25px;
+    transition: background-color 0.2s;
+}
+
+.btn-volver:hover {
+    background-color: #475569;
+}
+
+/* ==========================================================================
+   MENÚ PRINCIPAL (INDEX)
+   ========================================================================== */
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Colores específicos en los bordes izquierdos de las tarjetas del menú */
+.card.card-a { border-left: 6px solid var(--color-grupo-a); }
+.card.card-b { border-left: 6px solid var(--color-grupo-b); }
+.card.card-c { border-left: 6px solid var(--color-grupo-c); }
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+}
+
+.card.card-a h2 { color: var(--color-grupo-a); }
+.card.card-b h2 { color: var(--color-grupo-b); }
+.card.card-c h2 { color: var(--color-grupo-c); }
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.card:hover, .card:focus {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    background-color: #1e293b99; /* Un poco más claro al pasar el mouse */
+}
+
+/* ==========================================================================
+   PÁGINAS INTERNAS (PREGUNTAS Y RESPUESTAS)
+   ========================================================================== */
+.pregunta-box {
+    background-color: var(--bg-card);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.pregunta-box h3 {
+    margin-top: 0;
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.pregunta-box p {
+    color: var(--text-main);
+    font-size: 1.05rem;
+    margin: 0;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo A: Personas No Videntes</title>
+    <style>
+        :root { --bg-color: #121212; --card-bg: #1e1e1e; --accent: #bb86fc; --text: #ffffff; }
+        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text); padding: 30px; line-height: 1.6; }
+        .container { max-width: 800px; margin: auto; }
+        h1, h3 { color: var(--accent); }
+        .btn-audio, .btn-volver { background: var(--accent); color: black; border: none; padding: 10px 20px; font-weight: bold; border-radius: 5px; cursor: pointer; margin-right: 10px; text-decoration: none; display: inline-block;}
+        .btn-volver { background: #555; color: white; }
+        .pregunta { background: var(--card-bg); padding: 20px; margin-bottom: 20px; border-radius: 8px; border-left: 4px solid var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="btn-volver">⬅ Volver al Menú</a>
+        <button class="btn-audio" onclick="leerContenido()">🔊 Escuchar Contenido</button>
+        
+        <h1 id="main-title">Grupo A: Personas No Videntes</h1>
+        
+        <div id="contenido-lectura">
+            <div class="pregunta">
+                <h3>¿Cómo navegan por internet?</h3>
+                <p>Navegan utilizando el teclado (principalmente la tecla Tab, flechas y Enter) en combinación con un software especial que verbaliza o traduce a braille lo que aparece en la pantalla.</p>
+            </div>
+            
+            <div class="pregunta">
+                <h3>¿Qué es un lector de pantalla?</h3>
+                <p>Es un software asistivo que identifica e interpreta lo que se muestra en pantalla mediante sintetizadores de voz o salidas braille (Ejemplos: NVDA, JAWS o VoiceOver).</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>¿Qué son las etiquetas ARIA?</h3>
+                <p>Significa "Accessible Rich Internet Applications". Son atributos que se añaden al código HTML para dar contexto y accesibilidad a elementos complejos que el HTML estándar no puede describir por sí mismo.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>¿Qué dice la ley argentina sobre accesibilidad web?</h3>
+                <p>La Ley 26.653 establece la obligatoriedad de accesibilidad en la información de las páginas web de los tres poderes del Estado, empresas prestadoras de servicios públicos y corporaciones estatales, garantizando el acceso a personas con discapacidad.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>¿Cómo la IA puede mejorar la operación en páginas web para esta dificultad?</h3>
+                <p>La Inteligencia Artificial genera descripciones automáticas y precisas de imágenes (textos alternativos), transcribe interfaces complejas a lenguaje natural y permite comandos de voz avanzados para controlar la navegación sin fricciones.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function leerContenido() {
+            window.speechSynthesis.cancel();
+            const texto = document.getElementById('contenido-lectura').innerText;
+            const utterance = new SpeechSynthesisUtterance(texto);
+            utterance.lang = 'es-ES';
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>

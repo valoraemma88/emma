@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo C: Discapacidad Motriz</title>
+    <style>
+        :root { --bg-color: #050b14; --card-bg: #0b192e; --accent: #10b981; --text: #f3f4f6; }
+        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text); padding: 30px; line-height: 1.6; }
+        .container { max-width: 800px; margin: auto; }
+        h1, h3 { color: var(--accent); }
+        .btn-audio, .btn-volver { background: var(--accent); color: black; border: none; padding: 10px 20px; font-weight: bold; border-radius: 5px; cursor: pointer; margin-right: 10px; text-decoration: none; display: inline-block;}
+        .btn-volver { background: #374151; color: white; }
+        .pregunta { background: var(--card-bg); padding: 20px; margin-bottom: 20px; border-radius: 8px; border-left: 4px solid var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="btn-volver">⬅ Volver al Menú</a>
+        <button class="btn-audio" onclick="leerContenido()">🔊 Escuchar Contenido</button>
+        
+        <h1>Grupo C: Personas con Discapacidad Motriz</h1>
+        
+        <div id="contenido-lectura">
+            <div class="pregunta">
+                <h3>¿Qué problemas enfrentan al usar un sitio web?</h3>
+                <p>Elementos clickeables demasiado pequeños, formularios que requieren un pulso extremadamente preciso, límites de tiempo estrictos sin opción a prórroga y falta de soporte para navegación puramente por teclado.</p>
+            </div>
+            
+            <div class="pregunta">
+                <h3>Navegación por teclado, botones grandes y evitar clics innecesarios</h3>
+                <p>Es vital garantizar que todos los enlaces tengan un indicador visual claro al recibir el foco (`:focus`). Los botones deben tener áreas de contacto amplias y los flujos deben simplificarse al mínimo de interacciones indispensables.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>Diseño inclusivo para movilidad reducida</h3>
+                <p>Implica estructurar el sitio para que sea compatible con tecnologías de asistencia como pulsadores de pie, trackballs, sistemas de seguimiento ocular o reconocimiento de voz.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>Herramientas de evaluación</h3>
+                <p>Se utilizan herramientas de auditoría automática como Lighthouse, WAVE (Web Accessibility Evaluation Tool) y la extensión AXE para detectar problemas de enfoque de teclado y tamaños de objetivos de interacción.</p>
+            </div>
+
+            <div class="pregunta">
+                <h3>¿Cómo la IA puede mejorar la operación en páginas web para esta dificultad?</h3>
+                <p>La IA permite mejorar drásticamente los sistemas de "Eye-tracking" (seguimiento de ojos) prediciendo hacia dónde quiere hacer clic el usuario, optimiza el dictado por voz ignorando ruidos o dificultades del habla, y puede reestructurar formularios dinámicamente para requerir menos pasos.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function leerContenido() {
+            window.speechSynthesis.cancel();
+            const texto = document.getElementById('contenido-lectura').innerText;
+            const utterance = new SpeechSynthesisUtterance(texto);
+            utterance.lang = 'es-ES';
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
